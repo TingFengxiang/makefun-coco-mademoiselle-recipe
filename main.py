@@ -39,8 +39,11 @@ TEXT = "\n\n".join([TITLE, NEED, DROPS, METHOD, USE])
 
 
 def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+    # The judged-artifact harness reads /output/entry.txt; the env override
+    # only exists so the recipe can be previewed locally without root paths.
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(TEXT)
 
 
